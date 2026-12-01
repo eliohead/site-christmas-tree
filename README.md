@@ -78,6 +78,10 @@ There is no build step. To run it locally, serve the folder with any static file
 
 Copy `tree.js` and the `trees` folder to your own server and point the `src` of the one-line snippet at your copy.
 
+## Acknowledgements
+
+The code and all the drawings were written with [Claude](https://claude.ai) Fable, an AI model by Anthropic, and directed by a human.
+
 ## License
 
 MIT. The drawings are original and covered by the same license.
