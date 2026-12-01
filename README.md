@@ -4,7 +4,7 @@
 
 A tiny Christmas tree for the corner of your website.
 
-Pick a drawing, copy one snippet, paste it before `</body>`. The tree appears in the bottom corner on December 1 and puts itself away after January 6. Leave the snippet in and it comes back next year.
+Pick a drawing, copy one snippet, paste it before `</body>`. The tree appears in the bottom corner on the day you choose (December 1 by default) and puts itself away after your last day (January 6 by default). Leave the snippet in and it comes back next year.
 
 **Site and generator: https://sitechristmastree.com**
 
@@ -39,7 +39,7 @@ Pick a drawing, copy one snippet, paste it before `</body>`. The tree appears in
 
 ### Self-contained (recommended)
 
-Generate it at https://sitechristmastree.com and paste it in. Everything is in that one `<script>` tag, so it keeps working whatever happens to this project. It is about 16 kB, most of it the drawing.
+Generate it at https://sitechristmastree.com and paste it in. Everything is in that one `<script>` tag, so it keeps working whatever happens to this project. It is about 20 to 25 kB depending on the drawing.
 
 ### One line
 
@@ -62,8 +62,8 @@ Options for the one-line version:
 | `data-gifts` | `off` | on |
 | `data-sleigh` | `off` | on |
 | `data-snow` | `off`, `page` | around the tree |
-| `data-from` | first day, as `MM-DD` | `12-01` |
-| `data-until` | last day, as `MM-DD` | `01-06` |
+| `data-from` | first day, as `MM-DD` or `MM-DDTHH:MM` | `12-01` |
+| `data-until` | last day, as `MM-DD` or `MM-DDTHH:MM` | `01-06` |
 | `data-always` | present to show it all year | off |
 
 ## Files

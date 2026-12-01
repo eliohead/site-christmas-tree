@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site Christmas Tree – a tiny Christmas tree for the corner of your website</title>
-<meta name="description" content="Pick a tree, copy one snippet, paste it into your site. A small animated Christmas tree appears in the corner from December 1 to January 6. No dependencies, no tracking.">
+<meta name="description" content="Pick a tree, copy one snippet, paste it into your site. A small animated Christmas tree appears in the corner for the Christmas season, every year. No dependencies, no tracking.">
 <meta property="og:title" content="Site Christmas Tree">
 <meta property="og:description" content="A tiny Christmas tree for the corner of your website. Pick one, copy the snippet, paste it in.">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2056%2056%22%3E%3Crect%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2214%22%20fill%3D%22%231F5A40%22/%3E%3Cpath%20d%3D%22M10%2014%20H30%20M10%2022%20H24%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22/%3E%3Cg%20transform%3D%22translate%2819%2013%29%20scale%28.82%29%22%3E%3Crect%20x%3D%2221%22%20y%3D%2241%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23FFE1A8%22/%3E%3Cpath%20d%3D%22M24%2023%20C30%2032%2039%2037%2044%2040%20Q40.5%2044%2037%2041%20Q33.5%2045%2030%2041.5%20Q27%2045%2024%2042%20Q21%2045%2018%2041.5%20Q14.5%2045%2011%2041%20Q7.5%2044%204%2040%20C9%2037%2018%2032%2024%2023Z%22%20fill%3D%22%23DFF3E4%22/%3E%3Cpath%20d%3D%22M24%2014%20C29%2022%2036%2027%2040%2029.5%20Q37%2033%2033.5%2030.5%20Q30.5%2034%2027%2031%20Q24%2034%2021%2031%20Q17.5%2034%2014.5%2030.5%20Q11%2033%208%2029.5%20C12%2027%2019%2022%2024%2014Z%22%20fill%3D%22%23F1FAF3%22/%3E%3Cpath%20d%3D%22M24%206%20C28%2013%2033%2017%2036%2019%20Q33%2022%2030%2020%20Q27%2023%2024%2020.5%20Q21%2023%2018%2020%20Q15%2022%2012%2019%20C15%2017%2020%2013%2024%206Z%22%20fill%3D%22%23FFFFFF%22/%3E%3Cpolygon%20points%3D%2224.0%2C1.3%2025.1%2C3.9%2028.0%2C4.2%2025.8%2C6.1%2026.5%2C8.9%2024.0%2C7.4%2021.5%2C8.9%2022.2%2C6.1%2020.0%2C4.2%2022.9%2C3.9%22%20fill%3D%22%23FFC53D%22%20stroke%3D%22%23FFC53D%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://sitechristmastree.com/banner.png">
+<meta property="og:url" content="https://sitechristmastree.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700&family=Sora:wght@700&display=swap" rel="stylesheet">
@@ -151,7 +157,10 @@ legend,.label{padding:0;margin-bottom:8px;font:500 13px var(--mono);color:var(--
 .chips span{display:block;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px}
 .chips input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
 .chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
-select,input[type=text]{font:500 15px var(--body);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;max-width:340px}
+.when{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:15px;margin-bottom:8px}
+.when span{min-width:34px}
+.when select{width:auto}.when input[type=number]{width:74px}.when input[type=time]{width:auto}
+select,input[type=text],input[type=number],input[type=time]{font:500 15px var(--body);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;max-width:340px}
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;font-weight:600}
 .check input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--pine);flex:none}
 .check em{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:14px}
@@ -211,7 +220,7 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
     <div class="split">
       <div class="pitch">
         <h1>A tiny <em>Christmas tree</em> for the corner of your website</h1>
-        <p class="lede">Pick a tree, copy one snippet, paste it into your site. It goes up on December 1 and puts itself away after January 6.</p>
+        <p class="lede">Pick a tree, copy one snippet, paste it into your site. It stays for the Christmas season, then puts itself away.</p>
         <div class="cta"><a class="btn" href="#trees">Pick your tree</a><a class="more" href="#season">See what it does in December</a></div>
         <ol class="steps"><li><b>1</b>Pick a tree</li><li><b>2</b>Copy the code</li><li><b>3</b>Paste it in</li></ol>
       </div>
@@ -272,12 +281,9 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
         </fieldset>
         <div>
           <span class="label" style="display:block">On show</span>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:600;font-size:15px">
-            <label for="from">from</label>
-            <select id="from" style="width:auto"><option value="12-01">December 1</option><option value="12-08">December 8</option><option value="12-15">December 15</option><option value="12-20">December 20</option><option value="12-24">December 24</option></select>
-            <label for="until">until</label>
-            <select id="until" style="width:auto"><option value="12-25">December 25</option><option value="12-26">December 26</option><option value="12-31">December 31</option><option value="01-01">January 1</option><option value="01-06" selected>January 6</option></select>
-          </div>
+          <div class="when"><span>from</span><select id="fm" aria-label="First day: month"></select><input type="number" id="fd" min="1" max="31" value="1" aria-label="First day: day of the month"><span>at</span><input type="time" id="ft" value="00:00" aria-label="First day: time"></div>
+          <div class="when"><span>until</span><select id="um" aria-label="Last day: month"></select><input type="number" id="ud" min="1" max="31" value="6" aria-label="Last day: day of the month"><span>at</span><input type="time" id="ut" value="23:59" aria-label="Last day: time"></div>
+          <p class="hint" style="font-size:14px">Any dates and times you like. It repeats every year, by each visitor's own clock.</p>
         </div>
         <fieldset><legend>Snow when the tree is clicked</legend><div class="chips">
           <label><input type="radio" name="snowmode" id="snow-off" value="off"><span>Off</span></label>
@@ -313,13 +319,13 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
   <div class="wrap">
     <div class="head"><h2 id="h-season">What it does through the season</h2><p class="hint">You paste it once. The tree keeps its own calendar, by each visitor's date.</p></div>
     <ol class="season">
-      <li><div class="scene" data-s="up"></div><time>Dec 1</time><b>The tree goes up</b><span>It appears in its corner, lights on.</span></li>
+      <li><div class="scene" data-s="up"></div><time>Your first day</time><b>The tree goes up</b><span>It appears in its corner, lights on. December 1 unless you pick another day.</span></li>
       <li><div class="scene" data-s="count"></div><time>Dec 1 – 24</time><b>It counts the days</b><span>"Christmas in 12 days!", in the visitor's language.</span></li>
       <li><div class="scene" data-s="gifts"></div><time>Dec 10, 17, 24</time><b>Presents pile up</b><span>A new one appears under the tree on each of these days.</span></li>
       <li><div class="scene" data-s="fly"></div><time>Dec 24</time><b>Santa flies by</b><span>A little sleigh flies over the tree, once per visit.</span></li>
       <li><div class="scene" data-s="xmas"></div><time>Dec 25</time><b>Merry Christmas</b><span>The presents are opened, the tree sparkles and snow falls on it all day.</span></li>
       <li><div class="scene" data-s="ny"></div><time>Dec 31 – Jan 6</time><b>Happy New Year</b><span>The greeting changes for the new year.</span></li>
-      <li><div class="scene" data-s="gone"></div><time>Jan 7</time><b>Back in the attic</b><span>Gone until next December. You choose the first and last day.</span></li>
+      <li><div class="scene" data-s="gone"></div><time>After your last day</time><b>Back in the attic</b><span>Gone until next year. January 6 is the last day unless you pick another.</span></li>
     </ol>
   </div>
 </section>
@@ -344,8 +350,8 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
   <div class="knit" aria-hidden="true"></div>
 </footer>
 
-<script src="tree.js?v=13"></script>
-<script src="trees/all.js?v=13"></script>
+<script src="tree.js?v=16"></script>
+<script src="trees/all.js?v=16"></script>
 <script>
 (function(){
   var BASE="https://sitechristmastree.com/";
@@ -387,6 +393,10 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
 
   LANGS.forEach(function(l){var e=document.createElement("option");e.value=l[0];e.textContent=l[1];glang.appendChild(e);});
   glang.value="it";
+  ["fm","um"].forEach(function(id){
+    ["January","February","March","April","May","June","July","August","September","October","November","December"].forEach(function(nm,q){var e=document.createElement("option");e.value=q+1;e.textContent=nm;$(id).appendChild(e);});
+  });
+  $("fm").value=12;$("um").value=1;
   $("langcount").textContent="Reads the browser language and picks from "+LANGS.length+" greetings, or shows your own text.";
 
   var today=new Date(),seasonYear=today.getMonth()===0?today.getFullYear()-1:today.getFullYear();
@@ -411,19 +421,24 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
     if(picked("snowmode")==="page")c.snow="page";
     if($("always").checked)c.always=true;
     else{
-      if($("from").value!=="12-01")c.from=$("from").value;
-      if($("until").value!=="01-06")c.until=$("until").value;
+      if(when("f","00:00").s!=="12-01")c.from=when("f","00:00").s;
+      if(when("u","23:59").s!=="01-06")c.until=when("u","23:59").s;
     }
-    $("from").disabled=$("until").disabled=$("always").checked;
+    ["fm","fd","ft","um","ud","ut"].forEach(function(k){$(k).disabled=$("always").checked;});
     return c;
   }
   function attr(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+  function pad(v){return (v<10?"0":"")+v;}
+  function when(pre,def){
+    var mo=+$(pre+"m").value,dd=Math.min(31,Math.max(1,+$(pre+"d").value||1)),t=$(pre+"t").value||def;
+    return {s:pad(mo)+"-"+pad(dd)+(t!==def?"T"+t:""),i:Math.round((new Date(mo>=7?seasonYear:seasonYear+1,mo-1,dd,12)-start)/864e5),label:MON[mo-1]+" "+dd};
+  }
+  var fromIdx=0;
   function note(dt,up){
-    var m=dt.getMonth(),d=dt.getDate(),n;
-    if(!up)return m===11&&d<25?"not up yet":"back in the attic";
-    if(m===11)n=d===25?"Christmas Day \u00b7 presents opened, sparkles, snow":d===24?"Christmas Eve \u00b7 Santa flies by":d<25?(25-d)+" days to go":d>30?"New Year's Eve":"";
-    else n=d===1?"New Year's Day":"";
-    return (+day.value===todayIdx?"today":"")+(n&&+day.value===todayIdx?" \u00b7 ":"")+n;
+    var i=+day.value,n;
+    if(!up)return i<=fromIdx?"not up yet":"back in the attic";
+    n=i===24?"Christmas Day \u00b7 presents opened, sparkles, snow":i===23?"Christmas Eve \u00b7 Santa flies by":i<23&&i>-93?(24-i)+" days to go":i===30?"New Year's Eve":i===31?"New Year's Day":"";
+    return (i===todayIdx?"today":"")+(n&&i===todayIdx?" \u00b7 ":"")+n;
   }
   var GIFT="<svg class='sg' viewBox='0 0 100 26' aria-hidden='true'><rect x='14' y='6' width='20' height='18' rx='2' fill='#E5484D'/><rect x='22' y='6' width='4' height='18' fill='#FFE8A3'/><path d='M24 6q-6-7-8-2q-1 4 8 2q9 2 8-2q-2-5-8 2z' fill='#FFE8A3'/><rect x='60' y='10' width='17' height='14' rx='2' fill='#3E9BF0'/><rect x='66.5' y='10' width='4' height='14' fill='#fff'/><rect x='60' y='15.5' width='17' height='3' fill='#fff'/><rect x='79' y='14' width='11' height='10' rx='2' fill='#FFC53D'/><rect x='83' y='14' width='3' height='10' fill='#E5484D'/></svg>";
   var GIFTOPEN="<svg class='sg' viewBox='0 -8 100 34' aria-hidden='true'><circle cx='20.6' cy='4.6' r='1.9' fill='#A9774B'/><circle cx='27.4' cy='4.6' r='1.9' fill='#A9774B'/><circle cx='24' cy='7.6' r='4.4' fill='#C98A4B'/><circle cx='22.5' cy='7' r='.7' fill='#24323A'/><circle cx='25.5' cy='7' r='.7' fill='#24323A'/><ellipse cx='24' cy='9' rx='1.6' ry='1.1' fill='#F2D9B8'/><rect x='14' y='10' width='20' height='14' rx='2' fill='#E5484D'/><rect x='22' y='10' width='4' height='14' fill='#FFE8A3'/><rect x='10' y='-3' width='22' height='5' rx='1.5' fill='#F0676B' transform='rotate(-20 21 0)'/><circle cx='68.5' cy='10' r='3.6' fill='#F76FA5'/><circle cx='67.4' cy='8.8' r='1' fill='#fff' opacity='.8'/><rect x='60' y='12' width='17' height='12' rx='2' fill='#3E9BF0'/><rect x='66.5' y='12' width='4' height='12' fill='#fff'/><rect x='61' y='0' width='18' height='4.5' rx='1.5' fill='#6DB5F5' transform='rotate(16 70 2)'/><path d='M84.5 15.5l-2.4-2.5a1.7 1.7 0 0 1 2.4-2.3a1.7 1.7 0 0 1 2.4 2.3z' fill='#E5484D'/><rect x='79' y='16' width='11' height='8' rx='2' fill='#FFC53D'/><rect x='83' y='16' width='3' height='8' fill='#E5484D'/><rect x='78' y='6' width='12' height='4' rx='1.5' fill='#FFD76A' transform='rotate(-14 84 8)'/></svg>";
@@ -441,29 +456,46 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
     });
   }
   var shown=null;
-  [[0,"Dec 1"],[9,"10"],[16,"17"],[23,"24"],[30,"31"],[36,"Jan 6"]].forEach(function(mk){
-    var b=document.createElement("button");
-    b.type="button";b.textContent=mk[1];b.dataset.i=mk[0];
-    b.style.left="calc(12px + (100% - 24px) * "+(mk[0]/37)+")";
-    b.addEventListener("click",function(){stop();day.value=mk[0];render(false);});
-    $("marks").appendChild(b);
-  });
+  var span="";
+  function marks(){
+    var F=when("f","00:00"),U=when("u","23:59"),al=$("always").checked,lo=al?0:Math.max(-92,Math.min(0,F.i)),hi=al?37:Math.min(120,Math.max(37,U.i+1)),list=[],last=-999,gap=(hi-lo)*.085;
+    fromIdx=al?-999:F.i;
+    if(span===lo+"/"+hi+"/"+F.label+"/"+U.label)return;
+    span=lo+"/"+hi+"/"+F.label+"/"+U.label;
+    day.min=lo;day.max=hi;
+    if(+day.value<lo)day.value=lo;
+    if(+day.value>hi)day.value=hi;
+    [[lo,lo<0?F.label:"Dec 1"],[0,"Dec 1"],[9,"10"],[16,"17"],[23,"24"],[30,"31"],[36,"Jan 6"],[hi-1,hi>37?U.label:"Jan 6"]].forEach(function(mk,q,all){
+      if(mk[0]<lo||mk[0]>hi||mk[0]-last<gap)return;
+      if(q<all.length-1&&hi-1-mk[0]<gap&&hi>37)return;
+      list.push(mk);last=mk[0];
+    });
+    $("marks").innerHTML="";
+    list.forEach(function(mk){
+      var b=document.createElement("button");
+      b.type="button";b.textContent=mk[1];b.dataset.i=mk[0];
+      b.style.left="calc(12px + (100% - 24px) * "+((mk[0]-lo)/(hi-lo))+")";
+      b.addEventListener("click",function(){stop();day.value=mk[0];render(false);});
+      $("marks").appendChild(b);
+    });
+  }
   var timer=null;
   function icon(on){$("play").querySelector("path").setAttribute("d",on?"M0 0h3.6v12H0zM6.4 0H10v12H6.4z":"M0 0l10 6-10 6z");$("play").setAttribute("aria-pressed",on?"true":"false");}
   function stop(){if(timer){clearTimeout(timer);timer=null;$("play").lastChild.textContent="Play the season";icon(false);}}
   function tick(){
-    if(+day.value>=37){stop();return;}
+    if(+day.value>=+day.max){stop();return;}
     day.value=+day.value+1;render(false);
     var i=+day.value;
     timer=setTimeout(tick,i===23?4800:i===24?4200:i===9||i===16||i===30?1400:520);
   }
   $("play").addEventListener("click",function(){
     if(timer){stop();return;}
-    if(+day.value>=37)day.value=0;
+    if(+day.value>=+day.max)day.value=day.min;
     $("play").lastChild.textContent="Pause";icon(true);
     timer=setTimeout(tick,300);
   });
   function render(enter){
+    marks();
     var cfg=config(),mode=picked("mode"),text,dt=new Date(seasonYear,11,1+(+day.value),12),p={},k;
     $("stagewin").className="window"+(current.dark?" dark":"");
     $("herowin").className="window"+(current.dark?" dark":"");
@@ -475,7 +507,7 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
     SiteChristmasTree.mount(p,current.svg);
     $("daybig").textContent=MON[dt.getMonth()]+" "+dt.getDate();
     $("daynote").textContent=note(dt,!!stage.querySelector("#site-christmas-tree"));
-    day.style.setProperty("--p","calc(12px + (100% - 24px) * "+(+day.value/37)+")");
+    day.style.setProperty("--p","calc(12px + (100% - 24px) * "+((+day.value-day.min)/(day.max-day.min))+")");
     document.querySelectorAll("#marks button").forEach(function(b){b.classList.toggle("on",+b.dataset.i===+day.value);});
     if(mode==="inline"){
       text="<script>\n("+src+")("+JSON.stringify(cfg)+","+JSON.stringify(current.svg)+");\n<\/script>";
@@ -491,7 +523,7 @@ footer .wrap{padding-top:26px;padding-bottom:26px;color:var(--muted);font-size:1
     bytes.textContent=(new Blob([text]).size/1024).toFixed(1)+" kB";
   }
   document.querySelectorAll(".controls input, .controls select, input[name=mode]").forEach(function(el){
-    el.addEventListener(el.type==="text"?"input":"change",function(){render(false);});
+    el.addEventListener(el.type==="text"||el.type==="number"||el.type==="time"?"input":"change",function(){render(false);});
   });
   day.addEventListener("input",function(){stop();render(false);});
 
