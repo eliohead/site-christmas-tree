@@ -1,0 +1,75 @@
+# Site Christmas Tree
+
+A tiny Christmas tree for the corner of your website.
+
+Pick a drawing, copy one snippet, paste it before `</body>`. The tree appears in the bottom corner on December 1 and puts itself away after January 6. Leave the snippet in and it comes back next year.
+
+**Site and generator: https://sitechristmastree.com**
+
+## What it does
+
+- 88 original SVG drawings: trees, Santa and friends, decorations, and Christmas traditions from around the world.
+- Lights twinkle, the tree sways a little, faces blink. Nothing moves under `prefers-reduced-motion`.
+- Keeps its own calendar, by each visitor's date:
+  - counts down to Christmas in an optional speech bubble, in the visitor's language (30 languages);
+  - presents appear under the tree on December 10, 17 and 24;
+  - Santa's sleigh crosses the page once on Christmas Eve;
+  - it snows on Christmas Day;
+  - the greeting changes for the New Year.
+- Click the tree for snow, around the tree or over the whole page.
+- You choose the corner, the size, the first and last day, and which of the above are on.
+
+## What it does not do
+
+- No tracking, no cookies, no analytics.
+- No dependencies.
+- The self-contained snippet makes no network requests at all: the script and the drawing are inside it.
+- It renders in a shadow root, so your CSS cannot change it and it cannot touch yours.
+- It is hidden in print and shrinks on narrow screens.
+
+## Two ways to install
+
+### Self-contained (recommended)
+
+Generate it at https://sitechristmastree.com and paste it in. Everything is in that one `<script>` tag, so it keeps working whatever happens to this project. It is about 16 kB, most of it the drawing.
+
+### One line
+
+```html
+<script async src="https://sitechristmastree.com/tree.js" data-tree="classic"></script>
+```
+
+Shorter, and it picks up improvements automatically. The script and the drawing load from sitechristmastree.com on each visit. If you would rather not depend on someone else's domain, use the self-contained snippet or host these files yourself.
+
+Options for the one-line version:
+
+| Attribute | Values | Default |
+|---|---|---|
+| `data-tree` | the id of a drawing, see the `trees` folder | required |
+| `data-side` | `left`, `right` | `right` |
+| `data-size` | `s`, `m`, `l`, or a width in pixels | `m` |
+| `data-motion` | `still`, `gentle`, `lively` | `gentle` |
+| `data-greeting` | `auto`, a language code such as `it`, or your own text | off |
+| `data-countdown` | `off` | on |
+| `data-gifts` | `off` | on |
+| `data-sleigh` | `off` | on |
+| `data-snow` | `off`, `page` | around the tree |
+| `data-from` | first day, as `MM-DD` | `12-01` |
+| `data-until` | last day, as `MM-DD` | `01-06` |
+| `data-always` | present to show it all year | off |
+
+## Files
+
+- `index.html` is the site and the snippet generator.
+- `tree.js` is the widget. The `mount` function in it is exactly what the self-contained snippet contains.
+- `trees/all.js` holds every drawing, for the generator. `trees/<id>.js` holds one drawing each, for the one-line version.
+
+There is no build step. To run it locally, serve the folder with any static file server.
+
+## Host it yourself
+
+Copy `tree.js` and the `trees` folder to your own server and point the `src` of the one-line snippet at your copy.
+
+## License
+
+MIT. The drawings are original and covered by the same license.
