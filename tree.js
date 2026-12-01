@@ -7,11 +7,13 @@ function mount(o,svg){
   var G={en:"Merry Christmas!",it:"Buon Natale!",es:"¡Feliz Navidad!",fr:"Joyeux Noël !",de:"Frohe Weihnachten!",pt:"Feliz Natal!",nl:"Vrolijk kerstfeest!",sv:"God jul!",nb:"God jul!",no:"God jul!",da:"Glædelig jul!",fi:"Hyvää joulua!",is:"Gleðileg jól!",ga:"Nollaig Shona!",pl:"Wesołych Świąt!",cs:"Veselé Vánoce!",hu:"Boldog karácsonyt!",ro:"Crăciun fericit!",hr:"Sretan Božić!",el:"Καλά Χριστούγεννα!",ru:"С Рождеством!",uk:"З Різдвом!",tr:"Mutlu Noeller!",ca:"Bon Nadal!",id:"Selamat Natal!",fil:"Maligayang Pasko!",ja:"メリークリスマス!",zh:"圣诞快乐!",ko:"메리 크리스마스!",hi:"क्रिसमस की शुभकामनाएँ!",ar:"عيد ميلاد مجيد!"},
   Y={en:"Happy New Year!",it:"Buon anno!",es:"¡Feliz Año Nuevo!",fr:"Bonne année !",de:"Frohes neues Jahr!",pt:"Feliz Ano Novo!",nl:"Gelukkig Nieuwjaar!",sv:"Gott nytt år!",nb:"Godt nytt år!",no:"Godt nytt år!",da:"Godt nytår!",fi:"Hyvää uutta vuotta!",is:"Gleðilegt nýtt ár!",ga:"Athbhliain faoi mhaise!",pl:"Szczęśliwego Nowego Roku!",cs:"Šťastný nový rok!",hu:"Boldog új évet!",ro:"La mulți ani!",hr:"Sretna Nova godina!",el:"Καλή Χρονιά!",ru:"С Новым годом!",uk:"З Новим роком!",tr:"Mutlu Yıllar!",ca:"Bon any nou!",id:"Selamat Tahun Baru!",fil:"Manigong Bagong Taon!",ja:"ハッピーニューイヤー!",zh:"新年快乐!",ko:"새해 복 많이 받으세요!",hi:"नया साल मुबारक!",ar:"سنة جديدة سعيدة!"},
   X={en:"Christmas",it:"Natale",es:"Navidad",fr:"Noël",de:"Weihnachten",pt:"Natal",nl:"Kerstmis",sv:"Jul",nb:"Jul",no:"Jul",da:"Jul",fi:"Joulu",is:"Jól",ga:"Nollaig",pl:"Boże Narodzenie",cs:"Vánoce",hu:"Karácsony",ro:"Crăciunul",hr:"Božić",el:"Χριστούγεννα",ru:"Рождество",uk:"Різдво",tr:"Noel",ca:"Nadal",id:"Natal",fil:"Pasko",ja:"クリスマス",zh:"圣诞节",ko:"크리스마스",hi:"क्रिसमस",ar:"عيد الميلاد"},
+  E={en:"Christmas Eve!",it:"Vigilia di Natale!",es:"¡Nochebuena!",fr:"Réveillon de Noël !",de:"Heiligabend!",pt:"Véspera de Natal!",nl:"Kerstavond!",sv:"Julafton!",nb:"Julaften!",no:"Julaften!",da:"Juleaften!",fi:"Jouluaatto!",is:"Aðfangadagur!",ga:"Oíche Nollag!",pl:"Wigilia!",cs:"Štědrý den!",hu:"Szenteste!",ro:"Ajunul Crăciunului!",hr:"Badnjak!",el:"Παραμονή Χριστουγέννων!",ru:"Сочельник!",uk:"Святвечір!",tr:"Noel arifesi!",ca:"Nit de Nadal!",id:"Malam Natal!",fil:"Bisperas ng Pasko!",ja:"クリスマスイブ!",zh:"平安夜!",ko:"크리스마스 이브!",hi:"क्रिसमस की पूर्व संध्या!",ar:"ليلة عيد الميلاد!"},
   g=o.greeting,B=(navigator.language||"en").toLowerCase().split("-")[0],
   lang=G[g]?g:(G[B]?B:"en"),
   left=m>7&&(m<11||day<25)?Math.round((new Date(n.getFullYear(),11,25)-new Date(n.getFullYear(),m,day))/864e5):0,cd="",msg="";
   if(left&&o.countdown!==false){
-    try{cd=X[lang]+" "+new Intl.RelativeTimeFormat(lang,{numeric:"auto"}).format(left,"day")+"!";}catch(e){}
+    if(left===1)cd=E[lang];
+    else try{cd=X[lang]+" "+new Intl.RelativeTimeFormat(lang,{numeric:"auto"}).format(left,"day")+"!";}catch(e){}
   }
   if(g)msg=g!=="auto"&&!G[g]?g:m===0||(m===11&&day>30)?Y[lang]:cd||G[lang];
   var W={s:80,m:112,l:150}[o.size]||+o.size||112,
@@ -28,7 +30,7 @@ function mount(o,svg){
   ".t{all:unset;display:block;cursor:"+(snow?"pointer":"default")+"}.t:focus-visible{outline:2px solid #ffc53d;outline-offset:3px;border-radius:8px}"+
   ".w{display:block;transform-origin:50% 100%}.w svg{display:block;width:"+W+"px;height:auto;overflow:visible}"+
   ".g{position:absolute;bottom:"+Math.round(W*.07)+"px;left:0;width:100%;height:auto;pointer-events:none}"+
-  ".f{position:absolute;top:-60%;left:0;width:"+Math.round(W*1.35)+"px;opacity:0;pointer-events:none;line-height:0"+(side==="left"?";transform:scaleX(-1)":"")+"}.f svg{display:block;width:100%;height:auto}"+
+  ".f{position:absolute;top:-40%;left:0;width:"+Math.round(W*.9)+"px;opacity:0;pointer-events:none;line-height:0"+(side==="left"?";transform:scaleX(-1)":"")+"}.f svg{display:block;width:100%;height:auto}"+
   ".k{position:absolute;width:11px;height:11px;margin:-5px;background:#FFC53D;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);pointer-events:none}"+
   "@media(max-width:480px){.w svg{width:"+Math.round(W*.75)+"px}}@media print{:host{display:none}}"+
   ".b{position:absolute;bottom:100%;"+side+":4px;margin-bottom:13px;display:flex;align-items:center;gap:7px;line-height:1.25;background:#fff;color:#17382b;border-radius:14px;padding:9px 14px;font-weight:700;white-space:nowrap;opacity:0;transform:translateY(8px) scale(.8);transform-origin:"+(side==="left"?"20%":"80%")+" 100%;transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 6px 18px rgba(20,40,60,.18),0 0 0 1.5px rgba(23,56,43,.1)}"+
@@ -71,11 +73,11 @@ function mount(o,svg){
     },o.demo?150:1200);
   }
   if(m===11&&day===24&&!still&&o.sleigh!==false)setTimeout(function(){
-    var e=d.createElement("div"),r=side==="left"?-1:1,x=function(v){return Math.round(W*(r>0?v:1-1.35-v))+"px";};
+    var e=d.createElement("div"),r=side==="left"?-1:1,x=function(v){return Math.round(W*(r>0?v:1-.9-v))+"px";},hi=msg?-82:-30;
     e.className="f";
     e.innerHTML=SL;
     s.appendChild(e);
-    e.animate([{left:x(1.5),top:"-50%",opacity:0},{opacity:1,offset:.15},{left:x(-.2),top:"-88%",offset:.5},{opacity:1,offset:.85},{left:x(-2.3),top:"-55%",opacity:0}],{duration:o.demo?4200:6500,easing:"linear"}).onfinish=e.remove.bind(e);
+    e.animate([{left:x(1.25),top:hi+16+"%",opacity:0},{opacity:1,offset:.15},{left:x(.05),top:hi+"%",offset:.5},{opacity:1,offset:.85},{left:x(-1.15),top:hi+14+"%",opacity:0}],{duration:o.demo?4200:6500,easing:"linear"}).onfinish=e.remove.bind(e);
   },o.demo?150:1500);
 }
 var cs=document.currentScript,defs={},waiting={};
