@@ -1,3 +1,5 @@
+<p align="center"><a href="https://sitechristmastree.com"><img src="banner.png" alt="Site Christmas Tree: a tiny Christmas tree for the corner of your website" width="100%"></a></p>
+
 # Site Christmas Tree
 
 A tiny Christmas tree for the corner of your website.
@@ -5,6 +7,8 @@ A tiny Christmas tree for the corner of your website.
 Pick a drawing, copy one snippet, paste it before `</body>`. The tree appears in the bottom corner on December 1 and puts itself away after January 6. Leave the snippet in and it comes back next year.
 
 **Site and generator: https://sitechristmastree.com**
+
+![The generator: a preview of the tree on a pretend page, with Santa's sleigh flying by on Christmas Eve](setup.png)
 
 ## What it does
 
@@ -18,6 +22,10 @@ Pick a drawing, copy one snippet, paste it before `</body>`. The tree appears in
   - the greeting changes for the New Year.
 - Click the tree for snow, around the tree or over the whole page.
 - You choose the corner, the size, the first and last day, and which of the above are on.
+
+## The drawings
+
+![All 88 drawings](drawings.png)
 
 ## What it does not do
 
