@@ -16,9 +16,9 @@ Pick a drawing, copy one snippet, paste it before `</body>`. The tree appears in
 - Lights twinkle, the tree sways a little, faces blink. Nothing moves under `prefers-reduced-motion`.
 - Keeps its own calendar, by each visitor's date:
   - counts down to Christmas in an optional speech bubble, in the visitor's language (30 languages);
-  - presents appear under the tree on December 10, 17 and 24;
-  - Santa's sleigh crosses the page once on Christmas Eve;
-  - it snows on Christmas Day;
+  - presents appear under the tree on December 10, 17 and 24, and are opened on Christmas Day;
+  - a little Santa's sleigh flies over the tree on Christmas Eve;
+  - on Christmas Day the tree sparkles and snow falls on it;
   - the greeting changes for the New Year.
 - Click the tree for snow, around the tree or over the whole page.
 - You choose the corner, the size, the first and last day, and which of the above are on.
